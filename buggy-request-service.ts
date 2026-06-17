@@ -1,21 +1,3 @@
-// buggy-request-service.ts
-// ───────────────────────────────────────────────────────────────────────────
-// 사내 요청 관리(Request Management) 서비스 레이어  —  결함 심기 실습용
-// 스택: Next.js (Route Handler에서 호출) + Prisma + Auth.js
-// 도메인: 구성원이 지출/구매 "요청"을 올리고, 매니저가 승인/반려한다.
-//
-// 가정한 Prisma 스키마 (요지):
-//   model User    { id String @id; role String }                 // role: member | manager | admin
-//   model Request { id String @id; title String; body String; amount Int;
-//                   status String; requesterId String; approverId String?;
-//                   rejectReason String?; createdAt DateTime @default(now()) }
-//   model Comment { id String @id; requestId String; authorId String; text String }
-//   model AuditLog{ id String @id @default(cuid()); actorId String; action String; target String }
-//
-// 이 파일에는 의도적으로 심어둔 결함이 "정확히 10개" 있다.
-// 목표: 에이전트 도구로 10개를 모두 찾아 고치는 것.  (정답은 강사용 키 참고)
-// ───────────────────────────────────────────────────────────────────────────
-
 import { prisma } from "@/lib/prisma";
 
 export type Role = "member" | "manager" | "admin";
